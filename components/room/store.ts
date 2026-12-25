@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { level, setMusic } from "./lib/music";
 import { jobs, questions, scopes, type ScopeId } from "@/content/profile";
 
 /** Each page is a place in the office that the camera flies to. */
@@ -34,6 +35,10 @@ type State = {
   hour: number;
   /** null follows the daylight; the visitor's switch overrides it */
   lights: boolean | null;
+  /** the visitor wants the piano; it only plays once they have come in */
+  music: boolean;
+  enter: () => void;
+  toggleMusic: () => void;
   go: (p: Page, fromHistory?: boolean) => void;
   selectJob: (i: number) => void;
   drawQuestion: () => void;
@@ -48,6 +53,16 @@ export const useRoom = create<State>((set, get) => ({
   question: -1,
   hour: 10,
   lights: null,
+  music: true,
+  enter: () => {
+    set({ entered: true });
+    setMusic(get().music);
+  },
+  toggleMusic: () => {
+    const music = !get().music;
+    set({ music });
+    if (get().entered) setMusic(music);
+  },
   go: (page, fromHistory) => {
     if (get().page === page) return;
     set({ page, hover: null });
@@ -70,4 +85,4 @@ export const cardWidth = (w: number) => Math.round(Math.min(430, Math.max(340, w
 export const SHEET = 0.48;
 
 // for looking around from the console while developing
-if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") Object.assign(window, { __room: useRoom });
+if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") Object.assign(window, { __room: useRoom, __level: level });

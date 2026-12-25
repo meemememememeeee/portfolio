@@ -5,6 +5,12 @@ import { cardWidth, isScope, MENU, useRoom, type Page } from "./store";
 
 const Sample = () => <span className="sample">Sample text</span>;
 
+const MusicIcon = ({ on }: { on: boolean }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 18V6l11-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" />{!on && <path d="M3 3l18 18" />}
+  </svg>
+);
+
 function Pager({ label, onPrev, onNext }: { label: string; onPrev: () => void; onNext: () => void }) {
   return (
     <div className="pager">
@@ -112,7 +118,7 @@ function Card() {
 
 /** the welcome screen: a visitor's badge to tap in with */
 function Gate() {
-  const { entered, ready } = useRoom();
+  const { entered, ready, music, enter, toggleMusic } = useRoom();
   const [gone, setGone] = useState(false);
   useEffect(() => {
     if (!entered) return;
@@ -131,7 +137,8 @@ function Gate() {
             <p>Welcome to the office of</p>
             <h1>{profile.name}</h1>
             <p className="pass-role">{profile.role}</p>
-            <button className="btn" disabled={!ready} onClick={() => useRoom.setState({ entered: true })}>{ready ? "Tap in" : "Opening the office…"}</button>
+            <button className="btn" disabled={!ready} onClick={enter}>{ready ? "Tap in" : "Opening the office…"}</button>
+            <button className="pass-music" aria-pressed={music} onClick={toggleMusic}><MusicIcon on={music} />Christmas piano: {music ? "on" : "off"}</button>
             <p className="pass-date">{today}</p>
           </div>
         </div>
@@ -152,7 +159,7 @@ function Tip() {
 }
 
 export default function Hud() {
-  const { page, entered, go } = useRoom();
+  const { page, entered, go, music, toggleMusic } = useRoom();
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const s = useRoom.getState();
@@ -182,6 +189,7 @@ export default function Hud() {
         {home
           ? <p className="hint">Drag to look around. Open the badges, the board or the jar.</p>
           : <button className="back" onClick={() => go("home")}>← Back to the office</button>}
+        <button className="music" aria-pressed={music} aria-label="Christmas piano" onClick={toggleMusic}><MusicIcon on={music} /><span>Piano {music ? "on" : "off"}</span></button>
         <a className="plain-link" href="./?plain=1">Plain page</a>
         <Card />
       </div>

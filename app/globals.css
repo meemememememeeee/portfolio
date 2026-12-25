@@ -25,7 +25,7 @@ html[data-mode="room"], html[data-mode="room"] body { height: 100%; overflow: hi
 .hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.7s 0.5s; }
 .hud.on { opacity: 1; }
 .hud > * { position: absolute; pointer-events: auto; }
-.who, .menu, .hint, .back, .plain-link { background: rgb(251 252 252 / 0.92); border-radius: 12px; box-shadow: 0 2px 14px rgb(20 33 58 / 0.14); }
+.who, .menu, .hint, .back, .plain-link, .music { background: rgb(251 252 252 / 0.92); border-radius: 12px; box-shadow: 0 2px 14px rgb(20 33 58 / 0.14); }
 .who { top: 20px; left: 20px; padding: 9px 16px; text-align: left; line-height: 1.25; }
 .who strong { display: block; font: 700 18px/1.2 var(--display); }
 .who span { font-size: 14px; color: var(--soft); }
@@ -33,12 +33,13 @@ html[data-mode="room"], html[data-mode="room"] body { height: 100%; overflow: hi
 .menu button { padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 15.5px; transition: background 0.2s; }
 .menu button:hover { background: var(--mist); }
 .menu button[aria-current="true"] { background: var(--ink); color: #fff; }
-.hint, .back, .plain-link { bottom: 20px; padding: 9px 16px; font-size: 15px; }
+.hint, .back, .plain-link, .music { bottom: 20px; padding: 9px 16px; font-size: 15px; }
 .hint, .back { left: 20px; }
 .hint { color: var(--soft); pointer-events: none; }
 .back { font-weight: 600; }
 .plain-link { right: 20px; color: var(--ink); text-decoration: none; }
-.plain-link:hover, .back:hover { background: #fff; }
+.music { right: 126px; display: flex; align-items: center; gap: 8px; }
+.plain-link:hover, .back:hover, .music:hover { background: #fff; }
 
 .card { top: 84px; right: 20px; width: var(--card); max-height: calc(100% - 160px); overflow: auto; background: var(--paper); border-radius: 16px; box-shadow: 0 10px 40px rgb(20 33 58 / 0.22); animation: rise 0.5s 0.75s both; outline: none; }
 .card-body { padding: 24px 26px 28px; animation: fade 0.45s both; }
@@ -79,6 +80,8 @@ html[data-mode="room"], html[data-mode="room"] body { height: 100%; overflow: hi
 .pass-body h1 { margin: 6px 0; font-size: 42px; }
 .pass-body .pass-role { color: var(--ink); font-weight: 600; font-size: 18px; }
 .pass-body .btn { width: 100%; margin: 24px 0 14px; padding: 13px; font-size: 18px; }
+.pass-music { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 6px 12px; border-radius: 8px; color: var(--jade-deep); font-weight: 600; font-size: 15.5px; }
+.pass-music:hover { background: var(--mist); }
 .pass-body .pass-date { font-size: 14.5px; }
 .gate-plain { margin-top: 22px; padding: 6px 12px; border-radius: 8px; background: rgb(251 252 252 / 0.85); color: var(--ink); }
 
@@ -94,6 +97,8 @@ html[data-mode="room"], html[data-mode="room"] body { height: 100%; overflow: hi
   .hint { bottom: calc(76px + env(safe-area-inset-bottom)); left: 12px; right: 12px; text-align: center; }
   .back, .plain-link { top: 12px; bottom: auto; right: 12px; left: auto; }
   .back ~ .plain-link { display: none; }
+  .music { top: 70px; right: 12px; bottom: auto; padding: 9px 13px; }
+  .music span { display: none; }
   .card { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 48%; max-height: none; border-radius: 18px 18px 0 0; padding-bottom: 80px; }
   .card-body { padding: 18px 20px; }
   .card h2 { font-size: 27px; }

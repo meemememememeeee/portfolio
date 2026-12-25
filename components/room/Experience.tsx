@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import * as THREE from "three";
 import Hud from "./Hud";
 import Scene from "./scene/Scene";
+import { stopMusic } from "./lib/music";
 import { pageFromHash, useRoom } from "./store";
 
 export default function Experience() {
@@ -12,10 +13,10 @@ export default function Experience() {
     const sync = () => useRoom.getState().go(pageFromHash(), true);
     sync();
     // someone who followed a link to a section goes straight there
-    if (pageFromHash() !== "home") useRoom.setState({ entered: true });
+    if (pageFromHash() !== "home") useRoom.setState({ entered: true, music: false });
     addEventListener("popstate", sync);
     addEventListener("hashchange", sync);
-    return () => { removeEventListener("popstate", sync); removeEventListener("hashchange", sync); };
+    return () => { stopMusic(); removeEventListener("popstate", sync); removeEventListener("hashchange", sync); };
   }, []);
   return (
     <div className="room">
